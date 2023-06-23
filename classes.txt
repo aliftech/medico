@@ -1,0 +1,4 @@
+0: Common Rust
+1: Gray Leaf Spot
+2: Blight
+3: Healthy
