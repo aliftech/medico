@@ -4,5 +4,7 @@ matplotlib==3.5.2
 keras==2.12.0
 pandas==1.4.2
 sklearn==0.0
-flask==2.3.2
-flask-mysql==1.5.2
+fastapi==0.98.0
+uvicorn==0.22.0
+qlalchemy==2.0.17
+alembic==1.11.1
