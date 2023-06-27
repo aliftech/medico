@@ -1,12 +1,17 @@
 from datetime import date
+from enum import Enum
 from pydantic import BaseModel, Field
 from typing import List
+
+class UserStatus(str, Enum):
+    active = "active"
+    inactive = "inactive"
 
 class UserSchema(BaseModel):
     name: str = Field(..., min_length=3, max_length=255)
     email: str = Field(..., min_length=3, max_length=255)
     password: str = Field(..., min_length=3, max_length=255)
-    status: str = Field(..., min_length=3, max_length=50)
+    status: UserStatus = Field(default=UserStatus.active, min_length=3, max_length=50)
     created_at: date = Field(...)
     updated_at: date = Field(...)
     deleted_at: date = Field(...)
