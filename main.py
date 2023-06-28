@@ -1,17 +1,12 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from routes.register import register
+from pydantic import BaseModel
+import uvicorn
+import endpoints.register
 
 app = FastAPI()
 
-def cors_headers(app):
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-        allow_credentials=True,
-        )
-    return app
+app.include_router(endpoints.register.register)
 
-app.include_router(register)
+@app.get('/')
+def root_api():
+    return {"message": "Welcome to Maizea"}
