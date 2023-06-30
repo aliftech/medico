@@ -9,9 +9,6 @@ class CreateRegistration(BaseModel):
     email: EmailStr
     password: str
     status: UserStatus
-    created_at: datetime
-    updated_at: Optional[datetime] = None
-    deleted_at: Optional[datetime] = None
 
     @root_validator(pre=True)
     def hash_password(cls, values):
