@@ -1,9 +1,11 @@
 from pydantic import EmailStr, BaseModel, root_validator
 import bcrypt
+from typing import Annotated
+from fastapi import Form
 
 class UserLogin(BaseModel):
-    email: EmailStr
-    password: str
+    email: Annotated[EmailStr, Form(...)]
+    password: Annotated[str, Form(...)]
 
     @root_validator(pre=True)
     def hash_password(cls, values):

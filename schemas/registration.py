@@ -1,14 +1,14 @@
+from fastapi import Form
 from pydantic import BaseModel, EmailStr, root_validator
 from model.user import UserStatus
-from typing import List, Optional
-from datetime import datetime
+from typing import List
 import bcrypt
 
 class CreateRegistration(BaseModel):
-    name: str
-    email: EmailStr
-    password: str
-    status: UserStatus
+    name: str = Form(...)
+    email: EmailStr = Form(...)
+    password: str = Form(...)
+    status: UserStatus = Form(...)
 
     @root_validator(pre=True)
     def hash_password(cls, values):
