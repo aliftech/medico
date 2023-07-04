@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from config.database import get_db
 from exception.token import TokenInfoException
-from routes.token import get_access_token
+from controllers.token import get_access_token
 from schemas.refresh_token import UserToken
 
 token = APIRouter()

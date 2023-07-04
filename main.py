@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 import uvicorn
-import endpoints.register
-import endpoints.login
-import endpoints.token
+import routers.register
+import routers.login
+import routers.token
 
 app = FastAPI()
 
-app.include_router(endpoints.register.register)
-app.include_router(endpoints.login.signin)
-app.include_router(endpoints.token.token)
+app.include_router(routers.register.register)
+app.include_router(routers.login.signin)
+app.include_router(routers.token.token)
 
 @app.get('/')
 def root_api():

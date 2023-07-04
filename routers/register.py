@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from routes.register import registration
+from controllers.register import registration
 from config.database import get_db
 from exception.user import UserInfoException
 from schemas.registration import CreateRegistration

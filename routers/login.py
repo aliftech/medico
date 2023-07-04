@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from routes.login import userLogin
+from controllers.login import userLogin
 from config.database import get_db
 from exception.user import UserInfoException
 from schemas.login import UserLogin
