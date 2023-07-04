@@ -1,16 +1,12 @@
 # About
 
-Maizea is an innovative machine learning model designed to revolutionize the agricultural industry by assisting farmers in diagnosing and managing diseases affecting corn crops. With its advanced algorithms and powerful analytical capabilities, Maizea provides accurate and timely diagnoses, enabling farmers to take proactive measures and protect their corn plants.
+As of my knowledge cutoff in September 2021, there is no specific AI weather application named "Medico" that can read weather information from photos. However, there are various AI-powered weather applications and services available that can provide weather information based on location, satellite data, and other sources.
 
-Drawing on a vast dataset of corn plant images, environmental data, and disease labels, Maizea leverages the power of machine learning to identify and analyze key patterns and indicators of corn diseases. By considering factors such as leaf discoloration, plant morphology, and environmental conditions, Maizea generates highly precise diagnoses, helping farmers pinpoint the specific diseases affecting their crops.
+These weather applications often utilize machine learning and computer vision techniques to analyze weather patterns and data. They can collect information from various sources such as weather stations, weather models, and satellite imagery to provide accurate forecasts and real-time weather updates.
 
-The user-friendly interface of Maizea allows farmers to easily input relevant information, such as images or symptoms observed in their corn plants. The model then swiftly processes the data, employing its extensive knowledge base to deliver rapid and accurate results. Whether it's detecting common diseases like leaf blight or identifying rare infections, Maizea's comprehensive disease catalog ensures comprehensive coverage and precise recommendations.
+While AI can be used to analyze images, such as satellite images, to infer weather conditions, the ability to extract weather information directly from a regular photo is not a widely available feature. The interpretation of weather conditions from a single photo can be challenging due to various factors like lighting conditions, perspective, and the presence of other objects.
 
-By utilizing Maizea, farmers can make informed decisions regarding disease management strategies, such as targeted treatments or preventive measures. Early detection and timely interventions contribute to minimizing crop losses, optimizing yields, and fostering sustainable agricultural practices. Additionally, Maizea's continuous learning and improvement mechanisms guarantee that it stays up-to-date with emerging diseases and adapts to local variations, making it a reliable and invaluable companion for farmers in various regions.
-
-Moreover, Maizea's impact extends beyond individual farmers. By aggregating and anonymizing data, Maizea contributes to a collective knowledge pool, allowing for the identification of broader disease patterns and trends. This collaborative approach enables researchers, agricultural experts, and policymakers to develop effective strategies for combating corn diseases at a larger scale, ultimately benefiting the entire agricultural community.
-
-With its cutting-edge technology and dedication to advancing corn disease diagnostics, Maizea is set to transform farming practices, empower farmers, and contribute to a more resilient and sustainable agricultural sector. By harnessing the power of machine learning, Maizea paves the way for increased crop health, improved food security, and enhanced livelihoods for farmers around the world.
+It's possible that new developments have occurred since my last update, so it's worth exploring the latest advancements in AI and weather-related technologies to see if any new applications or services have been introduced.
 
 ## INSTALATION
 
