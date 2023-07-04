@@ -21,7 +21,6 @@ def upgrade() -> None:
         'user_profiles',
         sa.Column('profile_id', sa.Integer, primary_key=True),
         sa.Column('user_id', sa.Integer, nullable=True),
-        sa.Column('photo', sa.Text, nullable=True),
         sa.Column('address', sa.Text, nullable=True),
         sa.Column('phone_number', sa.Integer, nullable=True),
         sa.Column('gender', sa.String(255), nullable=True),
