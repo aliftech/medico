@@ -15,7 +15,7 @@ def get_access_token(session: Session, usertoken: UserToken)->ApiResponse:
         response = ApiResponse(
             status_code=200,
             message='Access token generated successfully.',
-            data={"access_token": token}
+            data=token
         )
         return response
 

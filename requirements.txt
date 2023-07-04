@@ -16,3 +16,4 @@ python-decouple==3.8
 pymysql==1.1.0
 dnspython==2.3.0 
 email-validator==2.0.0
+python-multipart==0.0.6

@@ -5,7 +5,6 @@ from config.database import get_db
 from auth.bearer import JWTBearer
 from controllers.user_profiles import create_user_profile, update_user_profile, get_all_user_profile, get_user_profile
 from exception.user_profile import UserProfileInfoException
-from auth.bearer import JWTBearer
 
 router = APIRouter()
 

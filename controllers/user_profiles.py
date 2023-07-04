@@ -1,6 +1,4 @@
-from sqlalchemy.orm import Session
 from datetime import datetime
-from schemas.user_profile import CreateUserProfile
 from model.user_profiles import UserProfiles
 from helper.response import ApiResponse
 from auth.token import decodeJWT
