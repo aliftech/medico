@@ -1,8 +1,8 @@
-"""create table users
+"""create new users
 
-Revision ID: 5c8a8a8b8b48
+Revision ID: cc3b02454c44
 Revises: 
-Create Date: 2023-06-28 15:30:27.259466
+Create Date: 2023-07-04 08:35:29.704998
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '5c8a8a8b8b48'
+revision = 'cc3b02454c44'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -28,6 +28,7 @@ def upgrade() -> None:
         sa.Column('updated_at', sa.Date()),
         sa.Column('deleted_at', sa.Date())
     )
+
 
 def downgrade() -> None:
     op.drop_table('users')
