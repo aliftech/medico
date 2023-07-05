@@ -12,7 +12,9 @@ class UserProfile:
     @router.get("/user-profile")
     def get_all_data(session: Session = Depends(get_db), token: str = Depends(JWTBearer())):
         try:
-            data = get_all_user_profile(session, token)
+            limit = 10
+            offset = 0
+            data = get_all_user_profile(session, token, limit, offset)
             return data
         except UserProfileInfoException as err:
             raise HTTPException(**err.__dict__)

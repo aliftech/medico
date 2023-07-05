@@ -22,10 +22,10 @@ def upgrade() -> None:
         sa.Column('token_id', sa.Integer, primary_key=True),
         sa.Column('user_id', sa.Integer, nullable=True),
         sa.Column('token', sa.Text, nullable=True),
-        sa.Column('expired_at', sa.Date()),
-        sa.Column('created_at', sa.Date()),
-        sa.Column('updated_at', sa.Date()),
-        sa.Column('deleted_at', sa.Date())
+        sa.Column('expired_at', sa.DateTime()),
+        sa.Column('created_at', sa.DateTime()),
+        sa.Column('updated_at', sa.DateTime()),
+        sa.Column('deleted_at', sa.DateTime())
     )
 
 

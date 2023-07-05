@@ -24,9 +24,9 @@ def upgrade() -> None:
         sa.Column('email', sa.String(255)),
         sa.Column('password', sa.String(255)),
         sa.Column('status', sa.Enum('active', 'inactive', name='user_status')),
-        sa.Column('created_at', sa.Date()),
-        sa.Column('updated_at', sa.Date()),
-        sa.Column('deleted_at', sa.Date())
+        sa.Column('created_at', sa.DateTime()),
+        sa.Column('updated_at', sa.DateTime()),
+        sa.Column('deleted_at', sa.DateTime())
     )
 
 
