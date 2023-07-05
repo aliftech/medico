@@ -2,7 +2,6 @@ from sqlalchemy.schema import Column
 from sqlalchemy.types import String, Integer, Enum, DateTime
 from config.database import Base
 import enum
-from sqlalchemy.orm import relationship
 
 class UserStatus(str, enum.Enum):
     active = "active"
@@ -18,5 +17,3 @@ class UserData(Base):
     created_at = Column(DateTime)
     updated_at = Column(DateTime)
     deleted_at = Column(DateTime)
-
-    user_profile = relationship("UserProfiles", lazy="joined")

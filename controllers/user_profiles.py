@@ -1,40 +1,18 @@
-from sqlalchemy.orm import joinedload
 from datetime import datetime
 from model.user_profiles import UserProfiles
-from model.user import UserData
 from helper.response import ApiResponse
 from auth.token import decodeJWT
-from schemas.user_profile import UserProfilePagination
 
-def get_all_user_profile(session, token: str, limit: int, offset: int) -> ApiResponse:
+def get_user_profile(session, token: str) -> ApiResponse:
     decoded_token = decodeJWT(token)
     if not decoded_token:
         return ApiResponse(status_code=400, message="Invalid or expired token.")
     
-    query = session.query(UserProfiles).options(joinedload(UserProfiles.user_data))
-    total_profiles = query.count()
-    user_profiles = query.offset(offset).limit(limit).all()
-
-    if user_profiles is not None:
-        # Remove the password field from user_data
-        for profile in user_profiles:
-            if profile.user_data:
-                profile.user_data.password = "*****"
-        
-        pagination = UserProfilePagination(limit=limit, offset=offset, total_profiles=total_profiles)
-        return ApiResponse(status_code=200, message="Success", data=user_profiles, pagination=pagination)
+    user_id = decoded_token.get("user_id")
     
-    return ApiResponse(status_code=404, message="Data not found. ")
-
-def get_user_profile(session, token: str, profile_id: int) -> ApiResponse:
-    decoded_token = decodeJWT(token)
-    if not decoded_token:
-        return ApiResponse(status_code=400, message="Invalid or expired token.")
-    
-    user_profile = session.query(UserProfiles).filter(UserProfiles.profile_id == profile_id).options(joinedload(UserProfiles.user_data)).first()
+    user_profile = session.query(UserProfiles).filter(UserProfiles.user_id == user_id).first()
 
     if user_profile is not None:
-        user_profile.user_data.password = '******'
         return ApiResponse(status_code=200, message="Success", data=user_profile)
     
     return ApiResponse(status_code=404, message="User profile not found. ")
