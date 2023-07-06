@@ -6,6 +6,7 @@ import routers.login
 import routers.token
 import routers.user_profile
 import routers.user_upload_photo
+import routers.user_banking
 
 app = FastAPI()
 
@@ -16,6 +17,7 @@ app.include_router(routers.login.signin)
 app.include_router(routers.token.token)
 app.include_router(routers.user_profile.router)
 app.include_router(routers.user_upload_photo.photo)
+app.include_router(routers.user_banking.bank)
 
 @app.get('/')
 def root_api():
