@@ -19,12 +19,12 @@ depends_on = None
 def upgrade() -> None:
     bank_masters = op.create_table(
         "bank_masters",
-        sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("bank_code", sa.Integer, nullable=True),
+        sa.Column("id_bank ", sa.Integer, primary_key=True),
+        sa.Column("bank_code", sa.String(255), nullable=True),
         sa.Column("bank_name", sa.String(255), nullable=True),
         sa.Column("bank_street", sa.Text, nullable=True),
-        sa.Column("phone", sa.Integer, nullable=True),
-        sa.Column("fax", sa.Integer, nullable=True),
+        sa.Column("phone", sa.String(255), nullable=True),
+        sa.Column("fax", sa.String(255), nullable=True),
         sa.Column("website", sa.String(255), nullable=True),
         sa.Column("created_at", sa.DateTime()),
         sa.Column("updated_at", sa.DateTime()),
