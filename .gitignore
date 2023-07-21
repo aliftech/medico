@@ -1,5 +1,5 @@
 env/*
 .env
 uploads/image/photo/*
-uploads/user_dataset/Normal/*
-uploads/user_dataset/Tuberculosis/*
+uploads/tbc/Normal/*
+uploads/tbc/Tuberculosis/*
