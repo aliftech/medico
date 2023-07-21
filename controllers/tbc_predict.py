@@ -41,14 +41,14 @@ def classify_image_tbc(session, token, file):
 
 def upload_image(session, user_id, file, predicted_class):
     photo_name = create_random_name(20)
-    file_path = os.path.join("uploads", "user_dataset", predicted_class, photo_name + ".png")
+    file_path = os.path.join("uploads", "tbc", predicted_class, photo_name + ".png")
     current_time = datetime.now()
 
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
     base_url = config("base_url")  # Replace with your actual base URL
-    photo_url = base_url + posixpath.join("uploads", "user_dataset", predicted_class, photo_name + ".png")
+    photo_url = base_url + posixpath.join("uploads", "tbc", predicted_class, photo_name + ".png")
 
     new_photo = UserImageTBC(
         image_class = predicted_class,
