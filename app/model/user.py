@@ -1,6 +1,6 @@
 from sqlalchemy.schema import Column
 from sqlalchemy.types import String, Integer, Enum, DateTime
-from config.database import Base
+from core.config.database import Base
 import enum
 
 class UserStatus(str, enum.Enum):

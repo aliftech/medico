@@ -1,7 +1,7 @@
 from datetime import datetime
 from model.user_banks_model import UserBanksModel
-from helper.response import ApiResponse
-from auth.token import decodeJWT
+from core.helper.response import ApiResponse
+from core.auth.token import decodeJWT
 
 def get_user_banking(session, token: str) -> ApiResponse:
     decoded_token = decodeJWT(token)

@@ -2,8 +2,8 @@ from sqlalchemy.orm import Session
 from datetime import datetime
 from schemas.refresh_token import UserToken
 from model.refresh_token import RefreshToken
-from helper.response import ApiResponse
-from auth.refresh_token import generate_access_token
+from core.helper.response import ApiResponse
+from core.auth.refresh_token import generate_access_token
 
 def get_access_token(session: Session, usertoken: UserToken)->ApiResponse:
     current_time = datetime.now()

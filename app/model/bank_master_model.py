@@ -1,6 +1,6 @@
 from sqlalchemy.schema import Column
 from sqlalchemy.types import String, Integer, Text, DateTime
-from config.database import Base
+from core.config.database import Base
 
 class BankMasterModel(Base):
     __tablename__ = "bank_masters"

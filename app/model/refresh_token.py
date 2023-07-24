@@ -1,6 +1,6 @@
 from sqlalchemy.schema import Column
 from sqlalchemy.types import String, Integer, Enum, DateTime, Text
-from config.database import Base
+from core.config.database import Base
 
 class RefreshToken(Base):
     __tablename__ = "refresh_token"

@@ -1,6 +1,6 @@
 from sqlalchemy.schema import Column
 from sqlalchemy.types import Integer, DateTime, Text
-from config.database import Base
+from core.config.database import Base
 
 class UserProfilePhotoModel(Base):
     __tablename__ = "user_profile_photos"

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from config.database import get_db
-from exception.token import TokenInfoException
+from core.config.database import get_db
+from core.exception.token import TokenInfoException
 from controllers.token import get_access_token
 from schemas.refresh_token import UserToken
 

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, File, UploadFile, Path
 from sqlalchemy.orm import Session
-from config.database import get_db
-from auth.bearer import JWTBearer
+from core.config.database import get_db
+from core.auth.bearer import JWTBearer
 from controllers.user_upload_photo import upload_photos, get_profile_photo
 
 photo = APIRouter()

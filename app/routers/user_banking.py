@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, Path
 from sqlalchemy.orm import Session
 from schemas.user_bank_schema import CreateUserBank
-from config.database import get_db
-from auth.bearer import JWTBearer
+from core.config.database import get_db
+from core.auth.bearer import JWTBearer
 from controllers.user_bank_controller import get_user_banking, create_user_bank, update_user_bank
 
 bank = APIRouter()

@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, Path
 from sqlalchemy.orm import Session
 from schemas.bank_master_schema import CreateBankMaster
-from config.database import get_db
-from auth.bearer import JWTBearer
+from core.config.database import get_db
+from core.auth.bearer import JWTBearer
 from controllers.bank_master_controller import get_all_banks, get_bank_by_code, get_bank_by_id, create_new_bank, update_bank, delete_bank
 
 router = APIRouter()

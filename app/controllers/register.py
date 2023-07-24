@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime
 from schemas.registration import CreateRegistration
 from model.user import UserData
-from helper.response import ApiResponse
+from core.helper.response import ApiResponse
 
 def registration(session: Session, userdata: CreateRegistration) -> ApiResponse:
     user_detail = session.query(UserData).filter(UserData.email == userdata.email).first()

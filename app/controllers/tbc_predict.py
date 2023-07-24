@@ -2,8 +2,8 @@ from tensorflow.keras.models import load_model
 from datetime import datetime
 import numpy as np
 import cv2
-from auth.token import decodeJWT
-from helper.response import ApiResponse
+from core.auth.token import decodeJWT
+from core.helper.response import ApiResponse
 import shutil
 import random
 import string

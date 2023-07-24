@@ -1,6 +1,6 @@
 from sqlalchemy.schema import Column
 from sqlalchemy.types import String, Integer, DateTime, Text
-from config.database import Base
+from core.config.database import Base
 
 class UserImageTBC(Base):
     __tablename__ = "user_image_tbc"
