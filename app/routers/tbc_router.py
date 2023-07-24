@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, File, UploadFile
 from sqlalchemy.orm import Session
 from core.config.database import get_db
 from core.auth.bearer import JWTBearer
-from controllers.tbc_predict import classify_image_tbc
+from app.controllers.tbc_predict import classify_image_tbc
 
 tbc = APIRouter()
 

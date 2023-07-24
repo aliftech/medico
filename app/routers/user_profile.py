@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
-from schemas.user_profile import CreateUserProfile
+from app.schemas.user_profile import CreateUserProfile
 from core.config.database import get_db
 from core.auth.bearer import JWTBearer
-from controllers.user_profiles import create_user_profile, update_user_profile, get_user_profile
+from app.controllers.user_profiles import create_user_profile, update_user_profile, get_user_profile
 from core.exception.user_profile import UserProfileInfoException
 
 router = APIRouter()

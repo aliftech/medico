@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
-from schemas.login import UserLogin
-from model.user import UserData
-from model.refresh_token import RefreshToken
+from app.schemas.login import UserLogin
+from app.model.user import UserData
+from app.model.refresh_token import RefreshToken
 from core.helper.response import ApiResponse
 from core.auth.token import signJWT
 

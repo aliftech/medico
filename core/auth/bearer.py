@@ -1,6 +1,6 @@
 from fastapi import Request, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from auth.token import decodeJWT
+from core.auth.token import decodeJWT
 
 class JWTBearer(HTTPBearer):
     def __init__(self, auto_error: bool = True):

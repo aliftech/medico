@@ -1,5 +1,5 @@
 from datetime import datetime
-from model.user_profile_photos import UserProfilePhotoModel
+from app.model.user_profile_photos import UserProfilePhotoModel
 from core.helper.response import ApiResponse
 from core.auth.token import decodeJWT
 import shutil

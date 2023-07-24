@@ -1,6 +1,6 @@
 from fastapi import Body
 from pydantic import BaseModel
-from model.user_banks_model import UserBanksModel
+from app.model.user_banks_model import UserBanksModel
 from typing import List
 
 class CreateUserBank(BaseModel):

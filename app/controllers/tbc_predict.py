@@ -10,7 +10,7 @@ import string
 import os
 from decouple import config
 import posixpath
-from model.tbc_predict_model import UserImageTBC
+from app.model.tbc_predict_model import UserImageTBC
 
 # Load the trained model
 

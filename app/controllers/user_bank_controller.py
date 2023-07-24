@@ -1,5 +1,5 @@
 from datetime import datetime
-from model.user_banks_model import UserBanksModel
+from app.model.user_banks_model import UserBanksModel
 from core.helper.response import ApiResponse
 from core.auth.token import decodeJWT
 

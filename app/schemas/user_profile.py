@@ -1,6 +1,6 @@
 from fastapi import Form
 from pydantic import BaseModel
-from model.user_profiles import UserProfiles
+from app.model.user_profiles import UserProfiles
 from typing import List, Optional
 
 class CreateUserProfile(BaseModel):

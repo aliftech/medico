@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from datetime import datetime
-from schemas.refresh_token import UserToken
-from model.refresh_token import RefreshToken
+from app.schemas.refresh_token import UserToken
+from app.model.refresh_token import RefreshToken
 from core.helper.response import ApiResponse
 from core.auth.refresh_token import generate_access_token
 

@@ -1,6 +1,6 @@
 from fastapi import Form
 from pydantic import BaseModel, EmailStr, root_validator
-from model.user import UserStatus
+from app.model.user import UserStatus
 from typing import List
 import bcrypt
 

@@ -1,5 +1,5 @@
 from datetime import datetime
-from model.user_profiles import UserProfiles
+from app.model.user_profiles import UserProfiles
 from core.helper.response import ApiResponse
 from core.auth.token import decodeJWT
 

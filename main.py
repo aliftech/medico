@@ -1,27 +1,27 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 import uvicorn
-import routers.register
-import routers.login
-import routers.token
-import routers.user_profile
-import routers.user_upload_photo
-import routers.user_banking
-import routers.bank_master_router
-import routers.tbc_router
+import app.routers.register as register
+import app.routers.login as login
+import app.routers.token as token
+import app.routers.user_profile as profile
+import app.routers.user_upload_photo as upload_photo
+import app.routers.user_banking as bank
+import app.routers.bank_master_router as bank_master
+import app.routers.tbc_router as tbc
 
 app = FastAPI()
 
 app.mount("/uploads/image/photo", StaticFiles(directory="uploads/image/photo"), name='photos')
 
-app.include_router(routers.register.register)
-app.include_router(routers.login.signin)
-app.include_router(routers.token.token)
-app.include_router(routers.user_profile.router)
-app.include_router(routers.user_upload_photo.photo)
-app.include_router(routers.user_banking.bank)
-app.include_router(routers.bank_master_router.router)
-app.include_router(routers.tbc_router.tbc)
+app.include_router(register.register)
+app.include_router(login.signin)
+app.include_router(token.token)
+app.include_router(profile.router)
+app.include_router(upload_photo.photo)
+app.include_router(bank.bank)
+app.include_router(bank_master.router)
+app.include_router(tbc.tbc)
 
 @app.get('/')
 def root_api():

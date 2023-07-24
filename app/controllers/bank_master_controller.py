@@ -1,9 +1,9 @@
 from datetime import datetime
 from math import ceil
-from model.bank_master_model import BankMasterModel
+from app.model.bank_master_model import BankMasterModel
 from core.helper.response import ApiResponse
 from core.auth.token import decodeJWT
-from schemas.bank_master_schema import BankMasterPagination
+from app.schemas.bank_master_schema import BankMasterPagination
 from decouple import config
 import posixpath
 
