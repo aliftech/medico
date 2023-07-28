@@ -1,0 +1,9 @@
+README.md
+key_generator.py
+sql/*
+.cz.toml
+.gitignore
+.env-example
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE
