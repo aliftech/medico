@@ -63,7 +63,7 @@ py -m pip install requests
 Before you can start installing or using packages in your virtual environment you’ll need to activate it. Activating a virtual environment will put the virtual environment-specific python and pip executables into your shell’s PATH.
 
 ```bash
-env/Scripts/activate
+.\env\Scripts\activate
 ```
 
 ### **Leaving the virtual environment**
