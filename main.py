@@ -8,11 +8,12 @@ import app.routers.user_profile as profile
 import app.routers.user_upload_photo as upload_photo
 import app.routers.user_banking as bank
 import app.routers.bank_master_router as bank_master
-import app.routers.tbc_router as tbc
+import app.routers.meat_assesment_router as meat
 
 app = FastAPI()
 
-app.mount("/uploads/image/photo", StaticFiles(directory="uploads/image/photo"), name='photos')
+app.mount("/uploads/image/photo",
+          StaticFiles(directory="uploads/image/photo"), name='photos')
 
 app.include_router(register.register)
 app.include_router(login.signin)
@@ -21,7 +22,8 @@ app.include_router(profile.router)
 app.include_router(upload_photo.photo)
 app.include_router(bank.bank)
 app.include_router(bank_master.router)
-app.include_router(tbc.tbc)
+app.include_router(meat.meat_assesment)
+
 
 @app.get('/')
 def root_api():

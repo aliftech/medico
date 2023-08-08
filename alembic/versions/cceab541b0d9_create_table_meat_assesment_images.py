@@ -1,8 +1,8 @@
-"""create new user_image_tbc
+"""create table meat_assesment_images
 
-Revision ID: 98a509863bfb
-Revises: 7497c0c8a203
-Create Date: 2023-07-21 10:20:36.559741
+Revision ID: cceab541b0d9
+Revises: 98a509863bfb
+Create Date: 2023-08-08 14:18:24.738056
 
 """
 from alembic import op
@@ -10,15 +10,15 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '98a509863bfb'
-down_revision = '7497c0c8a203'
+revision = 'cceab541b0d9'
+down_revision = '98a509863bfb'
 branch_labels = None
 depends_on = None
 
 
 def upgrade() -> None:
-    user_image_tbc = op.create_table(
-        'user_image_tbc',
+    meat_assesment_images = op.create_table(
+        'meat_assesment_images',
         sa.Column('image_id', sa.Integer, primary_key=True),
         sa.Column('image_class', sa.String(255), nullable=True),
         sa.Column('image', sa.Text, nullable=True),
@@ -30,4 +30,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_table('user_image_tbc')
+    op.drop_table('meat_assesment_images')
