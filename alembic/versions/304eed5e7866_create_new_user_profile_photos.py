@@ -1,8 +1,8 @@
 """create new user_profile_photos
 
-Revision ID: 3f77267e6ae3
-Revises: 3521b2227df5
-Create Date: 2023-07-04 13:20:49.939342
+Revision ID: 304eed5e7866
+Revises: 7f5fa06c4948
+Create Date: 2023-08-08 14:54:51.028184
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '3f77267e6ae3'
-down_revision = '3521b2227df5'
+revision = '304eed5e7866'
+down_revision = '7f5fa06c4948'
 branch_labels = None
 depends_on = None
 

@@ -1,8 +1,8 @@
 """create new refresh_token
 
-Revision ID: c4fe7833264f
-Revises: cc3b02454c44
-Create Date: 2023-07-04 08:36:45.359196
+Revision ID: ee9e650ae0f7
+Revises: 471500030852
+Create Date: 2023-08-08 14:58:42.789307
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'c4fe7833264f'
-down_revision = 'cc3b02454c44'
+revision = 'ee9e650ae0f7'
+down_revision = '471500030852'
 branch_labels = None
 depends_on = None
 

@@ -1,8 +1,8 @@
 """create new user_banks
 
-Revision ID: 44b328bc5a43
-Revises: 3f77267e6ae3
-Create Date: 2023-07-05 10:23:39.275501
+Revision ID: 4dfd187a62bd
+Revises: 304eed5e7866
+Create Date: 2023-08-08 14:55:53.093541
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '44b328bc5a43'
-down_revision = '3f77267e6ae3'
+revision = '4dfd187a62bd'
+down_revision = '304eed5e7866'
 branch_labels = None
 depends_on = None
 

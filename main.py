@@ -9,6 +9,7 @@ import app.routers.user_upload_photo as upload_photo
 import app.routers.user_banking as bank
 import app.routers.bank_master_router as bank_master
 import app.routers.meat_assesment_router as meat
+import app.routers.meat_storage_router as storage
 
 app = FastAPI()
 
@@ -23,6 +24,7 @@ app.include_router(upload_photo.photo)
 app.include_router(bank.bank)
 app.include_router(bank_master.router)
 app.include_router(meat.meat_assesment)
+app.include_router(storage.router)
 
 
 @app.get('/')

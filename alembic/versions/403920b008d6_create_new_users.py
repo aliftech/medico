@@ -1,8 +1,8 @@
 """create new users
 
-Revision ID: cc3b02454c44
-Revises: 
-Create Date: 2023-07-04 08:35:29.704998
+Revision ID: 403920b008d6
+Revises: ee9e650ae0f7
+Create Date: 2023-08-08 14:59:42.758456
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'cc3b02454c44'
-down_revision = None
+revision = '403920b008d6'
+down_revision = 'ee9e650ae0f7'
 branch_labels = None
 depends_on = None
 

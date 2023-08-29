@@ -1,8 +1,8 @@
-"""create table meat_assesment_images
+"""create new meat_assesment_images
 
-Revision ID: cceab541b0d9
-Revises: 98a509863bfb
-Create Date: 2023-08-08 14:18:24.738056
+Revision ID: 9dee76eb6ff1
+Revises: 403920b008d6
+Create Date: 2023-08-08 15:01:04.172856
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'cceab541b0d9'
-down_revision = '98a509863bfb'
+revision = '9dee76eb6ff1'
+down_revision = '403920b008d6'
 branch_labels = None
 depends_on = None
 
