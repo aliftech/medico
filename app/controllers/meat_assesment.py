@@ -13,7 +13,7 @@ import posixpath
 from app.model.meat_assesment_model import MeatAssesmentImage
 
 # Load the trained model
-model = load_model('models/meat_assesment/v1/meat_assesment_model.h5')
+model = load_model('models/meat_assesment/v2/meat_assesment_model.h5')
 
 
 def classify_image_meat_assesment(session, token, file):
