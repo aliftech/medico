@@ -53,10 +53,15 @@ def classify_image_meat_assesment(session, token, file):
     formatted_percent_spoiled = "{:.0f}".format(prediction_percent_spoiled)
     formatted_percent_fresh = "{:.0f}".format(prediction_percent_fresh)
 
-    if formatted_percent_fresh > formatted_percent_spoiled:
-        classes = "Fresh"
-    else:
+    # Define a threshold for considering predictions as "unknown"
+    threshold_unknown = 10.0  # Adjust this threshold as needed
+
+    if abs(prediction_percent_spoiled - prediction_percent_fresh) < threshold_unknown:
+        classes = "Unknown"
+    elif formatted_percent_spoiled > formatted_percent_fresh:
         classes = "Spoiled"
+    else:
+        classes = "Fresh"
 
     # Save image based on predicted classes
     upload_image(session, user_id, file, classes)
