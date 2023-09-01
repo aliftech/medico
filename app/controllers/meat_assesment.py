@@ -1,4 +1,6 @@
+import tensorflow as tf
 from tensorflow.keras.models import load_model
+import matplotlib.pyplot as plt
 from datetime import datetime
 import numpy as np
 import cv2
@@ -17,27 +19,57 @@ model = load_model('models/meat_assesment/v2/meat_assesment_model.h5')
 
 
 def classify_image_meat_assesment(session, token, file):
+    # Verify token
     decoded_token = decodeJWT(token)
     if not decoded_token:
         return ApiResponse(status_code=400, message="Invalid or expired token. ")
 
     user_id = decoded_token.get("user_id")
-    # Read and preprocess the image
-    contents = file.file.read()  # Use file.file.read() to get the file contents
-    # Use np.frombuffer instead of np.fromstring
-    img = cv2.imdecode(np.frombuffer(contents, np.uint8), cv2.IMREAD_COLOR)
-    img = cv2.resize(img, (150, 150))
-    img = img / 255.0
-    img = np.expand_dims(img, axis=0)
 
-    # Perform tuberculosis classification using the loaded model
-    predictions = model.predict(img)
-    class_labels = ['Fresh', 'Spoiled']
-    predicted_class = class_labels[np.argmax(predictions[0])]
+    # Prediction function
+    img_bytes = file.file.read()  # Read the image file
+    img = tf.image.decode_jpeg(img_bytes, channels=3)  # Decode JPEG image
 
-    upload_image(session, user_id, file, predicted_class)
+    # Resize the image to match the expected input shape of your model
+    img = tf.image.resize(img, (150, 150))  # Resize to (150, 150)
+
+    # Convert pixel values to [0, 1]
+    img = tf.image.convert_image_dtype(img, tf.float32)
+    img = tf.expand_dims(img, axis=0)  # Add batch dimension
+
+    # Defining class
+    classes = None
+    # Make predictions using the loaded model
+    prediction = model.predict(img)
+
+    # Assuming your model produces a single prediction value
+    prediction_value_spoiled = prediction[0][0]
+    prediction_value_fresh = prediction[0][1]
+
+    prediction_percent_spoiled = prediction_value_spoiled * 100
+    prediction_percent_fresh = prediction_value_fresh * 100
+
+    # Format the probabilities as readable floating-point numbers
+    formatted_percent_spoiled = "{:.0f}".format(prediction_percent_spoiled)
+    formatted_percent_fresh = "{:.0f}".format(prediction_percent_fresh)
+
+    if formatted_percent_fresh > formatted_percent_spoiled:
+        classes = "Fresh"
+    else:
+        classes = "Spoiled"
+
+    # Save image based on predicted classes
+    upload_image(session, user_id, file, classes)
+
+    # Set data response
+    predicted_data = {
+        'fresh_percentage': formatted_percent_fresh + "%",
+        'spoiled_percentage': formatted_percent_spoiled + "%",
+        'predicted_classes': classes
+    }
+
     # Return the predicted tuberculosis class
-    return ApiResponse(status_code=200, message="Prediction Success. ", data=predicted_class)
+    return ApiResponse(status_code=200, message="Prediction Success. ", data=predicted_data)
 
 
 def upload_image(session, user_id, file, predicted_class):

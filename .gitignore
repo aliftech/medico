@@ -1,5 +1,4 @@
 env/*
 .env
 uploads/image/photo/*
-uploads/tbc/Normal/*
-uploads/tbc/Tuberculosis/*
+uploads/meat_assesment/*
