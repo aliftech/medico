@@ -17,4 +17,4 @@ pymysql==1.1.1
 dnspython==2.6.1 
 email-validator==2.0.0
 python-multipart==0.0.7
-opencv-python==4.8.0.74
+opencv-python==4.8.1.78
